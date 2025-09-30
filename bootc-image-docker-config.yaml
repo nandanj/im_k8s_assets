@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  .dockerconfigjson: ewogICJ1c2VybmFtZSI6ICJxdWF5YWRtaW4iLAogICJwYXNzd29yZCI6ICJNakUwTlRneSIsCiAgImF1dGhzIjogewogICAgInF1YXktaDhwOWouYXBwcy5jbHVzdGVyLWg4cDlqLmg4cDlqLnNhbmRib3gxNTE3Lm9wZW50bGMuY29tIjogewogICAgICAiYXV0aCI6ICJjWFZoZVdGa2JXbHVPazFxUlRCT1ZHZDUiCiAgICB9CiAgfQp9Cg==
+kind: Secret
+metadata:
+  creationTimestamp: "2025-05-22T20:54:24Z"
+  name: bootc-image-docker-config
+  namespace: bootc-image-build
+  resourceVersion: "12518226"
+  uid: 481f2b76-7d8c-4d72-b91e-481ebf3a2b9c
+type: kubernetes.io/dockerconfigjson

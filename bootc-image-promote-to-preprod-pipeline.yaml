@@ -1,0 +1,62 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  labels:
+    type: pipeline
+  name: bootc-image-promote-to-preprod-pipeline
+  namespace: bootc-image-build
+spec:
+  params:
+  - default: quay-pjmbm.apps.cluster-pjmbm.pjmbm.sandbox2101.opentlc.com/quayadmin/rhel-bootc
+    description: source image to promote
+    name: source-image
+    type: string
+  - default: quay-pjmbm.apps.cluster-pjmbm.pjmbm.sandbox2101.opentlc.com/quayadmin/rhel-bootc
+    description: destination image to promote to
+    name: destination-image
+    type: string
+  - default: latest
+    name: source-image-tag
+    type: string
+  - default: preprod
+    name: destination-image-tag
+    type: string
+  - name: namespace
+    type: string
+  tasks:
+  - name: copy-image-tag
+    params:
+    - name: srcImageURL
+      value: docker://$(params.source-image):$(params.source-image-tag)
+    - name: destImageURL
+      value: docker://$(params.destination-image):$(params.destination-image-tag)
+    - name: srcTLSverify
+      value: "false"
+    - name: destTLSverify
+      value: "false"
+    taskRef:
+      kind: ClusterTask
+      name: skopeo-copy
+    workspaces:
+    - name: images-url
+      workspace: images-url
+  - name: copy-image-latest
+    params:
+    - name: srcImageURL
+      value: docker://$(params.source-image):$(params.source-image-tag)
+    - name: destImageURL
+      value: docker://$(params.destination-image):latest
+    - name: srcTLSverify
+      value: "false"
+    - name: destTLSverify
+      value: "false"
+    runAfter:
+    - copy-image-tag
+    taskRef:
+      kind: ClusterTask
+      name: skopeo-copy
+    workspaces:
+    - name: images-url
+      workspace: images-url
+  workspaces:
+  - name: images-url

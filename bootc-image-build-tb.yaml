@@ -1,0 +1,17 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerBinding
+metadata:
+  name: bootc-image-build-tb
+  namespace: bootc-image-build
+spec:
+  params:
+  - name: git-repo-url
+    value: $(body.repository.git_http_url)
+  - name: git-revision
+    value: $(body.after)
+  - name: source-tag
+    value: latest
+  - name: destination-tag
+    value: latest
+  - name: namespace
+    value: bootc-image-build

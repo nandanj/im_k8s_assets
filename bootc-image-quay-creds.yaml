@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  .dockerconfigjson: ewogICJhdXRocyI6IHsKICAgICJxdWF5LWg4cDlqLmFwcHMuY2x1c3Rlci1oOHA5ai5oOHA5ai5zYW5kYm94MTUxNy5vcGVudGxjLmNvbSI6IHsKICAgICAgImF1dGgiOiAiY1hWaGVXRmtiV2x1T2sxcVJUQk9WR2Q1IgogICAgfQogIH0KfQo=
+kind: Secret
+metadata:
+  creationTimestamp: "2025-05-22T22:03:38Z"
+  name: bootc-image-quay-creds
+  namespace: bootc-image-build
+  resourceVersion: "12653123"
+  uid: 9152749e-7298-4036-a7ef-7e87688f4e50
+type: kubernetes.io/dockerconfigjson

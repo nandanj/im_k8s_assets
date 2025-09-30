@@ -1,0 +1,70 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerTemplate
+metadata:
+  name: bootc-image-build-tt
+  namespace: bootc-image-build
+spec:
+  params:
+  - description: Repository where the event was triggered
+    name: git-repo-url
+  - description: Revision of the change
+    name: git-revision
+  - default: quay-pjmbm.apps.cluster-pjmbm.pjmbm.sandbox2101.opentlc.com/quayadmin/rhel-bootc
+    description: The destination to copy the image to
+    name: destination-image
+  - description: The git tag representing the new version or release
+    name: destination-tag
+  - description: The target namespace being deployed to
+    name: namespace
+  resourcetemplates:
+  - apiVersion: tekton.dev/v1beta1
+    kind: PipelineRun
+    metadata:
+      generateName: bootc-image-build-
+      namespace: bootc-image-build
+    spec:
+      params:
+      - name: git-repo-url
+        value: $(tt.params.git-repo-url)
+      - name: destination-image
+        value: $(tt.params.destination-image)
+      - name: destination-image-tag
+        value: latest
+      - name: namespace
+        value: $(tt.params.namespace)
+      pipelineRef:
+        name: bootc-image-build-pipeline
+      serviceAccountName: pipeline
+      timeout: 1h0m0s
+      workspaces:
+      - name: source-folder
+        volumeClaimTemplate:
+          metadata:
+            creationTimestamp: null
+          spec:
+            accessModes:
+            - ReadWriteOnce
+            resources:
+              requests:
+                storage: 1Gi
+            storageClassName: ocs-storagecluster-ceph-rbd
+            volumeMode: Filesystem
+          status: {}
+      - emptyDir: {}
+        name: maven-settings
+      - name: docker-config
+        secret:
+          secretName: bootc-image-registry-creds
+      - name: reports
+        volumeClaimTemplate:
+          metadata:
+            creationTimestamp: null
+          spec:
+            accessModes:
+            - ReadWriteOnce
+            resources:
+              requests:
+                storage: 1Gi
+            storageClassName: ocs-storagecluster-ceph-rbd
+            volumeMode: Filesystem
+          status: {}
